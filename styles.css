@@ -18,3 +18,29 @@
   .offline-settings{border-color:#2a3732}
   .offline-settings button{background:#0e1512;color:#edf5f1;border-color:#2a3732}
 }
+
+.version-badge{
+  display:inline-block;
+  vertical-align:middle;
+  margin-left:6px;
+  padding:3px 7px;
+  border-radius:999px;
+  background:#20362d;
+  color:#8fd9bc;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.diag{margin-top:7px}
+.diag summary{cursor:pointer;color:#64736d;font-size:11px}
+.diag pre{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:7px 0 0;
+  padding:8px;
+  border-radius:9px;
+  background:#0b1612;
+  color:#b9d7ca;
+  font-size:10px;
+  line-height:1.35;
+}

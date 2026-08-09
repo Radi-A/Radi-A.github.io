@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b6e4f">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bolusrechner">
 <title>Bolusrechner</title>
@@ -11,13 +12,17 @@
 </head>
 <body>
 <main>
-<header><div><small>Persönlicher Rechner</small><h1>Bolusrechner</h1></div><button id="settingsBtn">⚙️</button></header>
+<header><div><small>Persönlicher Rechner</small><h1>Bolusrechner <span id="versionBadge" class="version-badge">v4</span></h1></div><button id="settingsBtn">⚙️</button></header>
 
 <section class="offline-status" id="offlineStatusBox" aria-live="polite">
   <span class="status-dot" id="offlineDot"></span>
   <div>
-    <strong id="offlineStatus">Offline-Modus wird vorbereitet ...</strong>
-    <small id="offlineDetail">Die benötigten App-Dateien werden lokal gespeichert.</small>
+    <strong id="offlineStatus">Offline-Modus wird geprüft ...</strong>
+    <small id="offlineDetail">GitHub-Pages-Dateien werden geprüft und lokal gespeichert.</small>
+    <details class="diag" id="offlineDiagnostics">
+      <summary>Diagnose</summary>
+      <pre id="diagText">Noch keine Diagnose.</pre>
+    </details>
   </div>
 </section>
 

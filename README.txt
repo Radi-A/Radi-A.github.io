@@ -1,24 +1,33 @@
-Bolusrechner PWA v3
+Bolusrechner PWA v4 - speziell für GitHub Pages
 
-Verbesserungen für den Offline-Betrieb:
-- App-Dateien werden beim ersten Online-Start vollständig vorab gecacht.
-- Die Startseite wird bevorzugt aus dem lokalen Cache geladen.
-- CSS, JavaScript, Manifest und Icons werden Cache-First geladen.
-- Alte Cache-Versionen werden beim Update entfernt.
-- Die App prüft selbst, ob alle Offline-Dateien vorhanden sind.
-- Im Hauptfenster erscheint „Offline bereit“, sobald der Cache vollständig ist.
-- In den Einstellungen kann „Offline-Dateien neu speichern“ ausgeführt werden.
-- Wenn vom Browser unterstützt, wird persistenter Speicher angefordert.
-- Die persönlichen Faktoren bleiben lokal auf dem Gerät gespeichert.
+Wesentliche Änderungen:
+- Service Worker wird relativ zum aktuellen GitHub-Pages-Repository registriert.
+- Der Scope orientiert sich automatisch am aktuellen Repository-Pfad.
+- Keine harte Annahme über Benutzername oder Repository-Name.
+- Offline-Prüfung kontrolliert den tatsächlichen Cache direkt.
+- Falls Dateien fehlen, zeigt die Diagnose genau an, welche Datei fehlt.
+- Cache-Warmup kann aus den Einstellungen erneut ausgelöst werden.
+- Die App wartet nicht mehr dauerhaft auf eine MessageChannel-Antwort.
+- Alte v3/v2-Cache-Versionen werden automatisch entfernt.
+- Navigation und statische Dateien werden Cache-First bedient.
+- Voreinstellungen werden lokal gespeichert.
 
-Empfohlene Installation auf dem iPhone:
-1. PWA über eine HTTPS-Adresse in Safari öffnen.
-2. Warten, bis „Offline bereit“ angezeigt wird.
-3. Safari -> Teilen -> Zum Home-Bildschirm.
-4. Die installierte App einmal mit Internet vom Home-Bildschirm aus öffnen.
-5. Prüfen, dass dort ebenfalls „Offline bereit“ erscheint.
-6. Danach Flugmodus einschalten und testen.
+GitHub Pages:
+1. Den INHALT dieses Ordners in das Repository hochladen.
+   Wichtig: index.html muss im veröffentlichten Root liegen.
+2. In GitHub unter Settings -> Pages den passenden Branch/Ordner veröffentlichen.
+3. Warten, bis die Pages-URL per HTTPS erreichbar ist.
+4. Die Pages-URL auf dem iPhone direkt in Safari öffnen.
+5. Warten, bis "Offline bereit" erscheint.
+6. Falls nicht: "Diagnose" aufklappen.
+7. Erst danach "Teilen" -> "Zum Home-Bildschirm".
+8. Die installierte App einmal online öffnen und "Offline bereit" prüfen.
+9. Danach Flugmodus testen.
 
-Hinweis:
-iOS verwaltet PWA-Webspeicher selbst. Die App ist auf möglichst zuverlässige Offline-Nutzung ausgelegt,
-aber eine PWA kann nicht garantieren, dass iOS ihren Cache unter allen Umständen unbegrenzt behält.
+Hinweis zu Updates:
+GitHub Pages kann kurzzeitig noch alte Dateien ausliefern. Bei einem Update die Seite einmal neu laden.
+Die v4 verwendet einen neuen Cache-Namen, damit alte v3-Dateien nicht weiterverwendet werden.
+
+Wichtiger Hinweis:
+iOS verwaltet den Webspeicher selbst. Die v4 ist auf eine möglichst robuste Offline-Nutzung ausgelegt,
+aber keine PWA kann garantieren, dass iOS den Cache unter allen Umständen unbegrenzt behält.
